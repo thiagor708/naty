@@ -107,9 +107,11 @@
           if (element.tagName === "SECTION") element.classList.add("naty-mobile-section");
 
           if (element.tagName === "H1" && text === "Entrená pole desde tu casa, a tu ritmo") {
-            ensureMobileStyles(root);
             const copy = element.parentElement;
-            const hero = copy.parentElement;
+            const hero = copy?.parentElement;
+            if (!copy || !hero) continue;
+
+            ensureMobileStyles(root);
             element.classList.add("naty-hero-title");
             copy.classList.add("naty-hero-copy");
             hero.classList.add("naty-hero-section");
@@ -124,8 +126,11 @@
           }
 
           if (element.tagName === "H2" && text === "¿Lista para empezar?") {
+            const container = element.parentElement;
+            if (!container) continue;
+
             ensureCtaHover(root);
-            element.parentElement.classList.add("naty-final-cta");
+            container.classList.add("naty-final-cta");
             continue;
           }
 
@@ -172,6 +177,8 @@
 
           if (text !== "Natymerlo Pole Sport") continue;
           if (element.querySelector("img")) continue;
+          const header = element.closest("header");
+          if (!header) continue;
 
           const image = document.createElement("img");
           image.src = logoSrc;
@@ -192,7 +199,7 @@
           brandText.append(nameLine, sportLine);
           ensureMobileStyles(root);
           element.classList.add("naty-header-brand");
-          element.closest("header").classList.add("naty-mobile-header");
+          header.classList.add("naty-mobile-header");
           element.style.cssText += "display:flex;align-items:center;gap:14px;max-width:380px";
           element.replaceChildren(image, brandText);
         }
